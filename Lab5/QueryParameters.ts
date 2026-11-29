@@ -1,6 +1,6 @@
 export default function QueryParameters(app){
 	const calculator = (req, res) =>{
-		const {a,b, operation}= req.query;
+		const {a,b,operation}= req.query;
 		//req.query:  [Object: null prototype] { bunny: 'joel', carrot: '3' }
 
 		/*https://www.google.com/search
@@ -15,18 +15,18 @@ export default function QueryParameters(app){
 		let result = 0;
 		console.log("req.query: ",req.query)
 		console.log("a=",a,"b=",b,"operation=",operation)
-		a1=parseInt(a);
-		b1=parseInt(b);
+		const a1=parseInt(a);
+		const b1=parseInt(b);
 		if(operation=="add"){
 			result = a1 + b1;
 		}
 		else if(operation=="subtract"){
 			result = a1 - b1;
 		}
-		else if(operation ==" multiply"){
+		else if(operation=="multiply"){
 			result = a1 * b1;
 		}
-		else if(operation == "divide"){
+		else if(operation=="divide"){
 			result = a1 / b1;
 		}
 		else{
