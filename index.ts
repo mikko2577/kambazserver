@@ -6,7 +6,15 @@ import Lab5 from "./Lab5/index";
 import Bunny from "./Bunny";
 import "dotenv/config";
 import session from "express-session";
+import "dotenv/config";
+import mongoose from "mongoose";
+import UserRoutes from "./Kambaz/Users/routes";
 
+// const CONNECTION_STRING = "mongodb://127.0.0.1:27017/kambaz";
+const CONNECTION_STRING =
+  process.env.DATABASE_CONNECTION_STRING ||
+  "mongodb://127.0.0.1:27017/kambaz";
+await mongoose.connect(CONNECTION_STRING, {dbName:"kambaz"});
 
 const app = express();
 
@@ -33,7 +41,9 @@ Kambaz(app);
 Lab5(app);
 Hello(app);
 Bunny(app);
-
+UserRoutes(app);
+console.log(CONNECTION_STRING);
+console.log(mongoose.connection.readyState);
 app.listen(process.env.PORT || 4000);
 
 
