@@ -51,6 +51,12 @@ Bunny(app);
 app.listen(process.env.PORT || 4000);
 
 mongoose.connect(CONNECTION_STRING, { dbName: "kambaz" }).catch((error) => {
-	console.error("MongoDB connection failed:", error.name);
+	console.error("MongoDB connection failed", {
+		name: error.name,
+		code: error.code,
+		codeName: error.codeName,
+		syscall: error.syscall,
+		topology: error.reason?.type,
+	});
 });
 

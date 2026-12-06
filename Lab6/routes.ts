@@ -2,16 +2,16 @@ import mongoose from "mongoose";
 import {v4 as uuidv4} from "uuid";
 import model from "./model";
 
+
 export default function Lab6(app){
 	// reports whether Mongoose is really connected
 	app.get("/lab6/status", (req, res) => {
 		const configured = Boolean(process.env.DATABASE_CONNECTION_STRING);
 		const connected = mongoose.connection.readyState === 1;
 		res.json({
-			ok: true,
 			mongo: connected,
-			database: connected ? mongoose.connection.name : null,
-			...(configured ? {} : { note: "DATABASE_CONNECTION_STRING not set" }),
+			database: connected ? mongoose.connection.name : "not configured",
+			note : configured ? process.env.DATABASE_CONNECTION_STRING : "DATABASE_CONNECTION_STRING not set",
 		});
 	});
 
