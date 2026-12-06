@@ -9,6 +9,7 @@ import session from "express-session";
 import "dotenv/config";
 import mongoose from "mongoose";
 import UserRoutes from "./Kambaz/Users/routes";
+import Lab6 from "./Lab6/routes";
 
 // const CONNECTION_STRING = "mongodb://127.0.0.1:27017/kambaz";
 const CONNECTION_STRING =
@@ -39,6 +40,7 @@ app.use(session(sessionOptions));
 // UserRoutes(app, db);
 Kambaz(app);
 Lab5(app);
+Lab6(app);
 Hello(app);
 Bunny(app);
 UserRoutes(app);

@@ -26,7 +26,8 @@ export default function UserRoutes(app){
 			res.status(400).json({message:"Username already in use"});
 			return;
 		}
-		const currentUser = dao.createUser(req.body);
+		// const currentUser = dao.createUser(req.body);
+		const currentUser = await dao.createUser(req.body);
 		req.session["currentUser"] = currentUser;
 		res.json(currentUser);
 	};
@@ -40,7 +41,8 @@ export default function UserRoutes(app){
 	    req.session["currentUser"] = {
 	      ...currentUser, ...userUpdates };
 	  }
-	  res.json(currentUser);
+	  // res.json(currentUser);
+	  res.json(await dao.findUserById(userId));
 	};
 	// const updateUser = (req, res) => {
 	// 	const userId = req.params.userId;

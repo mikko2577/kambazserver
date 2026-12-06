@@ -1,5 +1,6 @@
 import {v4 as uuidv4} from "uuid";
 import model from "./model";
+import userModel from "../Users/model";
 
 export default function EnrollmentDao() {
 	const enrollUserInCourse = async (userId, courseId) => {
@@ -10,6 +11,11 @@ export default function EnrollmentDao() {
 	};
 	const unenrollUserFromCourse = (userId, courseId) =>
 		model.deleteOne({ user: userId, course: courseId });
+	const findUsersForCourse = async (courseId) => {
+		const enrollments = await model.find({ course: courseId });
+		const userIds = enrollments.map((e) => e.user);
+		return userModel.find({ _id: { $in: userIds } });
+	};
 	const findEnrollmentsForUser = (userId) => model.find({ user: userId });
 	const deleteEnrollmentsForCourse = (courseId) =>
 		model.deleteMany({ course: courseId });
@@ -18,6 +24,7 @@ export default function EnrollmentDao() {
 		enrollUserInCourse,
 		unenrollUserFromCourse,
 		findEnrollmentsForUser,
+		findUsersForCourse,
 		deleteEnrollmentsForCourse,
 	};
 }

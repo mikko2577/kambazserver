@@ -32,6 +32,15 @@ export default function CourseRoutes(app){
 		await enrollmentDao.enrollUserInCourse(currentUser._id, newCourse._id);
 		res.json(newCourse);
 	}
+	// create a course without requiring a login (enroll the creator only when signed in)
+	const createCourseOnly = async (req, res) => {
+		const newCourse = await dao.createCourse(req.body);
+		const currentUser = req.session["currentUser"];
+		if(currentUser){
+			await enrollmentDao.enrollUserInCourse(currentUser._id, newCourse._id);
+		}
+		res.json(newCourse);
+	};
 	const deleteCourse = async (req, res) => {
 		const { courseId} = req.params;
 		await dao.deleteCourse(courseId);
@@ -45,6 +54,7 @@ export default function CourseRoutes(app){
 	app.get("/api/courses", findAllCourses);
 	app.get("/api/users/:userId/courses", findCoursesForEnrolledUser);
 	app.post("/api/users/current/courses", createCourse);
+	app.post("/api/courses", createCourseOnly);
 	app.delete("/api/courses/:courseId", deleteCourse);
 	app.put("/api/courses/:courseId", updateCourse);
 }

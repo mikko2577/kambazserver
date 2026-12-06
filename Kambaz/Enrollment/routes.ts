@@ -29,6 +29,11 @@ export default function EnrollmentRoutes(app){
 		res.sendStatus(200);
 	};
 
+	const findUsersForCourse = async (req, res) => {
+		res.json(await dao.findUsersForCourse(req.params.courseId));
+	};
+
+	app.get("/api/courses/:courseId/users", findUsersForCourse);
 	app.post("/api/users/:userId/courses/:courseId", enrollUserInCourse);
 	app.delete("/api/users/:userId/courses/:courseId", unenrollUserFromCourse);
 }
