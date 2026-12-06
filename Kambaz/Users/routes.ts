@@ -1,5 +1,6 @@
 
 import UsersDao from "./dao";
+import { userRoles } from "./schema";
 
 
 export default function UserRoutes(app){
@@ -10,7 +11,6 @@ export default function UserRoutes(app){
 		const {username, password} = req.body;
 		//login success: object, login faild: null
 		const currentUser = await dao.findUserByCredentials(username, password);
-		console.log("in signin", currentUser)
 		if(currentUser){
 			req.session["currentUser"] = currentUser;
 			res.json(currentUser);
@@ -26,8 +26,14 @@ export default function UserRoutes(app){
 			res.status(400).json({message:"Username already in use"});
 			return;
 		}
-		// const currentUser = dao.createUser(req.body);
-		const currentUser = await dao.createUser(req.body);
+		let currentUser;
+		try {
+			currentUser = await dao.createUser(req.body);
+		} catch (error) {
+			if (error.code !== 11000) throw error;
+			res.status(400).json({ message: "Username already in use" });
+			return;
+		}
 		req.session["currentUser"] = currentUser;
 		res.json(currentUser);
 	};
@@ -36,13 +42,12 @@ export default function UserRoutes(app){
 	  const { userId } = req.params;
 	  const userUpdates = req.body;
 	  await dao.updateUser(userId, userUpdates);
+	  const updatedUser = await dao.findUserById(userId);
 	  const currentUser = req.session["currentUser"];
 	  if (currentUser && currentUser._id === userId) {
-	    req.session["currentUser"] = {
-	      ...currentUser, ...userUpdates };
+	    req.session["currentUser"] = updatedUser;
 	  }
-	  // res.json(currentUser);
-	  res.json(await dao.findUserById(userId));
+	  res.json(updatedUser);
 	};
 	// const updateUser = (req, res) => {
 	// 	const userId = req.params.userId;
@@ -67,21 +72,23 @@ export default function UserRoutes(app){
 	};
 
 	const findAllUsers = async (req, res) => {
-		console.log(req.query);
 		const { role, name } = req.query;
-  		if (role) {
-    		const users = await dao.findUsersByRole(role);
-		    res.json(users);
-		    return;
- 		}
-	  	if (name) {
-		    const users = await dao.findUsersByPartialName(name);
-		    res.json(users);
-		    return;
-	  	}
-	  	const users = await dao.findAllUsers();
-	  	res.json(users);
-
+		if ((role !== undefined && typeof role !== "string") ||
+		    (name !== undefined && typeof name !== "string")) {
+			res.status(400).json({ message: "role and name must be strings" });
+			return;
+		}
+		const matchingRole = userRoles.find((value) => value === role);
+		if (role && !matchingRole) {
+			res.json([]);
+			return;
+		}
+		const users = name
+			? await dao.findUsersByPartialName(name, matchingRole)
+			: matchingRole
+				? await dao.findUsersByRole(matchingRole)
+				: await dao.findAllUsers();
+		res.json(users);
 	};
 
 	const createUser = async (req, res) => {

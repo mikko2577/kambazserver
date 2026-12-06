@@ -38,7 +38,7 @@ export default function Lab6(app){
 	});
 	app.put("/lab6/todos/:id", async (req, res) => {
 		const todo = await model.findByIdAndUpdate(
-			req.params.id, { $set: req.body }, { new: true });
+			req.params.id, { $set: req.body }, { returnDocument: "after", runValidators: true });
 		if (!todo) { res.sendStatus(404); return; }
 		res.json(todo);
 	});

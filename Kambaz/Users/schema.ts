@@ -1,4 +1,7 @@
 import mongoose from "mongoose";
+export const userRoles = ["STUDENT", "FACULTY", "ADMIN", "USER", "TA"] as const;
+export type UserRole = (typeof userRoles)[number];
+
 const userSchema = new mongoose.Schema({
   _id: String,
   username: { type: String, required: true, unique: true },
@@ -9,7 +12,7 @@ const userSchema = new mongoose.Schema({
   dob: Date,
   role: {
     type: String,
-    enum: ["STUDENT", "FACULTY", "ADMIN", "USER", "TA"],
+    enum: userRoles,
     default: "USER",
   },
   loginId: String,
@@ -17,5 +20,12 @@ const userSchema = new mongoose.Schema({
   lastActivity: Date,
   totalActivity: String,
 },
-{ collection: "users" });
+{
+  collection: "users",
+  toJSON: {
+    transform(_document, result) {
+      delete result.password;
+    },
+  },
+});
 export default userSchema;

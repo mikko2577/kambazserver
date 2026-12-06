@@ -1,11 +1,9 @@
 import model from "./model";
 import {v4 as uuidv4} from "uuid";
+import type { UserRole } from "./schema";
 
 export default function UsersDao() {
-  const findAllUsers = () => {
-    console.log("in dao", model.db.name, model.collection.name);
-    return model.find();
-  }
+  const findAllUsers = () => model.find();
   const findUserById = (userId) => model.findById(userId);
   const findUserByUsername = (username) =>
     model.findOne({ username: username });
@@ -19,10 +17,12 @@ export default function UsersDao() {
     return model.create(newUser);
   };
 
-  const findUsersByRole = (role) => model.find({ role });
-  const findUsersByPartialName = (partialName) => {
-    const regex = new RegExp(partialName, "i");
+  const findUsersByRole = (role: UserRole) => model.find({ role });
+  const findUsersByPartialName = (partialName: string, role?: UserRole) => {
+    const escapedName = partialName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(escapedName, "i");
     return model.find({
+      ...(role ? { role } : {}),
       $or: [
         { firstName: { $regex: regex } },
         { lastName: { $regex: regex } },
