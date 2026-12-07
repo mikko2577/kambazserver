@@ -1,0 +1,55 @@
+{
+  "_id": "Q101",
+  "course": "RS101",
+  "quizName": "Web Development Quiz 1",
+  "instructions": "Answer all three questions.",
+  "quizType": "Graded Quiz",
+  "assignmentGroup": "Quizzes",
+  "totalScore": 3,
+  "shuffleAnswers": true,
+  "timeLimit": true,
+  "quizTime": 20,
+  "allowMultiple": false,
+  "howManyAttempts": 1,
+  "showCorrectAnswers": "Immediately",
+  "accessCode": "",
+  "oneQuestionAtATime": true,
+  "webCamRequired": false,
+  "lockQuestionsAfterAnswering": false,
+  "quizDue": null,
+  "available": null,
+  "until": null,
+  "published": true,
+  "questions": [
+    {
+      "_id": "Q101-1",
+      "qtitle": "Question 1",
+      "qtype": "Multiple Choice",
+      "qscore": 1,
+      "qdescription": "Which library is used to interact with MongoDB?",
+      "qanswers": ["React", "Mongoose", "Axios", "Bootstrap"],
+      "qcorrect": "Mongoose",
+      "qcorrectAnswers": []
+    },
+    {
+      "_id": "Q101-2",
+      "qtitle": "Question 2",
+      "qtype": "True false question",
+      "qscore": 1,
+      "qdescription": "MongoDB is a NoSQL database.",
+      "qanswers": ["True", "False"],
+      "qcorrect": "True",
+      "qcorrectAnswers": []
+    },
+    {
+      "_id": "Q101-3",
+      "qtitle": "Question 3",
+      "qtype": "Fill in blanks",
+      "qscore": 1,
+      "qdescription": "_____ is a JavaScript runtime.",
+      "qanswers": [],
+      "qcorrect": "",
+      "qcorrectAnswers": ["Node.js", "NodeJS", "Node"]
+    }
+  ]
+}
