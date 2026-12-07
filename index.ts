@@ -17,8 +17,8 @@ const app = express();
 
 app.use(cors({
 	credentials: true,
-	// origin: process.env.CLIENT_URL || "http://localhost:3000",
-	origin: "http://localhost:3000",
+	origin: process.env.CLIENT_URL || "http://localhost:3000",
+	// origin: "http://localhost:3000",
 }));
 const sessionOptions: session.SessionOptions = {
 	secret: process.env.SESSION_SECRET || "kambaz",
